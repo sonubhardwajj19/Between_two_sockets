@@ -18,6 +18,7 @@ export default function Chat() {
     const [newMessageText, setNewMessageText] = useState('');
     const [messages, setMessages] = useState([]);
     const divUnderMessages = useRef();
+    const selectedUserIdRef = useRef(null);
 
     
     function connectToWs () {
@@ -42,7 +43,7 @@ export default function Chat() {
         if('online' in messageData){
             showOnlinePeople(messageData.online);
         } else if('text' in messageData){
-               if(messageData.sender === selectedUserId){
+               if(messageData.sender === selectedUserIdRef.current){
                    setMessages(prev => ([...prev,{...messageData}]));
                }
          }
@@ -85,7 +86,11 @@ export default function Chat() {
          setUsername(null);
        })
     }
-    
+
+    useEffect(() => {
+     selectedUserIdRef.current = selectedUserId;
+    }, [selectedUserId]);
+
     useEffect(()=>{
         const div = divUnderMessages.current;
         if (div){
@@ -116,10 +121,11 @@ export default function Chat() {
        setOfflinePeople(offlinePeople);
       })
     },[onilnePeople])
+
     const onlinePeopleExclOurUser = {...onilnePeople};
     delete onlinePeopleExclOurUser[id];
 
-   const messsagesWihtoutDupes = uniqBy(messages,'_id');
+    const messsagesWihtoutDupes = uniqBy(messages,'_id');
 
     return <>
     <div className="flex h-screen">

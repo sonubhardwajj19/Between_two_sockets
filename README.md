@@ -111,7 +111,7 @@ Open a new terminal:
 
 ```bash
 cd client
-yarn i
+yarn install
 yarn dev
 ```
 
